@@ -30,3 +30,7 @@ Les valeurs {{$timestamp}} rendent uniques les e-mails, num?ros de permis et imm
 - GET /api/agences ou GET /api/vehicules : r?ponse DTO avec 200 OK.
 - Validation - e-mail invalide (400) : erreur d?taill?e dans fieldErrors.
 - Agence inexistante (404) : r?ponse du gestionnaire centralis?.
+
+## Requêtes métier
+
+Importe aussi `Requêtes métier AutoLoc.postman_collection.json` pour lancer les trois recherches Spring Data et les quatre requêtes JPQL sous `/api/requetes`. Ajuste les variables de collection aux IDs et aux dates présents dans ta base. Les captures Swagger et le détail des paramètres sont dans `docs/requetes-metier.md`.

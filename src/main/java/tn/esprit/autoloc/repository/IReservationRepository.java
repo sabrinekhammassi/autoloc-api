@@ -9,5 +9,8 @@ import tn.esprit.autoloc.domain.StatutReservation;
 public interface IReservationRepository extends JpaRepository<Reservation, Long> {
     List<Reservation> findAllByDateDebutAndDateFin(LocalDate dateDebut, LocalDate dateFin);
 
+    List<Reservation> findAllByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long clientId, Long vehiculeId, LocalDate dateDebut, LocalDate dateFin);
+
     List<Reservation> findAllByStatutAndDateFinBefore(StatutReservation statut, LocalDate dateFin);
 }

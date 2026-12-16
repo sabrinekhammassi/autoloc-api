@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "AutoLoc - Requêtes métier",
+    "description": "Recherches Spring Data par convention de nommage et rapports JPQL exposés sous /api/requetes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Requêtes keyword Spring Data",
+      "item": [
+        {
+          "name": "Contrats d'un client par nom et prénom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/contrats/client?nom={{nom}}&prenom={{prenom}}",
+            "description": "Recherche insensible à la casse dans le nom et le prénom du client."
+          },
+          "response": []
+        },
+        {
+          "name": "Réservations d'un client et véhicule par dates de fin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/reservations/client-vehicule?clientId={{clientId}}&vehiculeId={{vehiculeId}}&dateDebut={{dateDebut}}&dateFin={{dateFin}}",
+            "description": "Filtre dateFin entre les deux bornes, tri décroissant."
+          },
+          "response": []
+        },
+        {
+          "name": "Agences avec un contrat supérieur au montant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/agences/contrat-superieur?montant={{montantMin}}",
+            "description": "Retourne chaque agence distincte ayant au moins un contrat strictement supérieur au montant."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Requêtes JPQL",
+      "item": [
+        {
+          "name": "Véhicules disponibles par ville, catégorie et période",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/vehicules/disponibles?ville={{ville}}&categorie={{categorie}}&dateDebut={{dateDebut}}&dateFin={{dateFin}}",
+            "description": "Exclut les véhicules dont une réservation non annulée chevauche la période."
+          },
+          "response": []
+        },
+        {
+          "name": "Chiffre d'affaires par agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/agences/chiffre-affaires",
+            "description": "Somme les montants des contrats de chaque agence."
+          },
+          "response": []
+        },
+        {
+          "name": "Contrats arrivant à échéance sous N heures",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/contrats/echeance?heures={{heures}}",
+            "description": "dateFin est stockée sans heure et désigne le dernier jour de location; l'échéance est fixée à minuit après ce jour."
+          },
+          "response": []
+        },
+        {
+          "name": "Top 5 des clients par nombre de réservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/requetes/clients/top-reservations",
+            "description": "Compte les réservations par client, puis renvoie les cinq premiers."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Réponse HTTP 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "pm.test('Réponse JSON', function () {",
+          "    pm.response.to.be.json;",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "nom", "value": "Ben Ali", "type": "string" },
+    { "key": "prenom", "value": "Sami", "type": "string" },
+    { "key": "clientId", "value": "1", "type": "string" },
+    { "key": "vehiculeId", "value": "1", "type": "string" },
+    { "key": "dateDebut", "value": "2026-12-16", "type": "string" },
+    { "key": "dateFin", "value": "2026-12-31", "type": "string" },
+    { "key": "montantMin", "value": "100", "type": "string" },
+    { "key": "ville", "value": "Tunis", "type": "string" },
+    { "key": "categorie", "value": "CITADINE", "type": "string" },
+    { "key": "heures", "value": "48", "type": "string" }
+  ]
+}
