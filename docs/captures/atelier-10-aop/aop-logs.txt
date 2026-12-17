@@ -1,0 +1,14 @@
+Extrait des logs observe pendant la verification locale (base H2 en memoire).
+GET /api/vehicules -> HTTP 200
+
+[AOP @Before] Début de VehiculeServiceImpl.findAll()
+[AOP @AfterReturning] VehiculeServiceImpl.findAll() terminé avec succès
+[AOP @After] Fin de l'appel à VehiculeServiceImpl.findAll()
+[AOP @Around] Durée de VehiculeServiceImpl.findAll() : 23 ms
+
+GET /api/vehicules/-1 -> HTTP 404
+
+[AOP @Before] Début de VehiculeServiceImpl.findById(..)
+[AOP @AfterThrowing] VehiculeServiceImpl.findById(..) a échoué : tn.esprit.autoloc.exception.ResourceNotFoundException: Vehicule introuvable avec l'identifiant -1
+[AOP @After] Fin de l'appel à VehiculeServiceImpl.findById(..)
+[AOP @Around] Durée de VehiculeServiceImpl.findById(..) : 9 ms
