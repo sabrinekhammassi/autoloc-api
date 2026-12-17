@@ -14,6 +14,8 @@ La configuration d'activation est dans [AopConfiguration.java](../src/main/java/
 
 Un extrait observé des logs, avec un appel réussi et un appel en erreur, est joint dans [aop-logs.txt](captures/atelier-10-aop/aop-logs.txt).
 
+La [capture illustrée des logs](captures/atelier-10-aop/aop-logs.png) reprend ces messages observés pendant la vérification locale sur H2 mémoire; le fichier texte conserve l'extrait brut.
+
 ## Vérification dans les logs
 
 1. Démarrer l'application avec `.\mvnw.cmd spring-boot:run` après avoir configuré la connexion MySQL.
