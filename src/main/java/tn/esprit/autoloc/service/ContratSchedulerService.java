@@ -22,7 +22,7 @@ public class ContratSchedulerService {
         LocalDate aujourdHui = LocalDate.now();
         LocalDate limite = aujourdHui.plusDays(2);
         List<Contrat> contrats = contratRepository
-                .findAllByValideTrueAndReservation_DateFinBetween(aujourdHui, limite);
+                .findAllByValideTrueAndReservationDateFinBetween(aujourdHui, limite);
 
         if (contrats.isEmpty()) {
             log.info("Aucun contrat valide n'arrive à échéance sous 48 heures.");

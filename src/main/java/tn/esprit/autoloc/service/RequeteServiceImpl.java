@@ -42,7 +42,7 @@ public class RequeteServiceImpl implements IRequeteService {
     @Override
     public List<ContratDTO> contratsParClient(String nom, String prenom) {
         return contratRepository
-                .findAllByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase(nom, prenom)
+                .findAllByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(nom, prenom)
                 .stream().map(contratMapper::toResponse).toList();
     }
 
@@ -51,7 +51,7 @@ public class RequeteServiceImpl implements IRequeteService {
             Long clientId, Long vehiculeId, LocalDate dateDebut, LocalDate dateFin) {
         validerPeriode(dateDebut, dateFin);
         return reservationRepository
-                .findAllByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                .findAllByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
                         clientId, vehiculeId, dateDebut, dateFin)
                 .stream().map(reservationMapper::toResponse).toList();
     }
@@ -61,7 +61,7 @@ public class RequeteServiceImpl implements IRequeteService {
         if (montant == null || montant.signum() < 0) {
             throw new IllegalArgumentException("montant doit etre positif ou nul");
         }
-        return agenceRepository.findDistinctByVehicules_Reservations_Contrat_MontantTotalGreaterThan(montant)
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant)
                 .stream().map(agenceMapper::toResponse).toList();
     }
 
@@ -79,9 +79,8 @@ public class RequeteServiceImpl implements IRequeteService {
     @Override
     public List<AgenceChiffreAffairesDTO> chiffreAffairesParAgence() {
         return agenceRepository.calculerChiffreAffairesParAgence().stream()
-                .map(row -> new AgenceChiffreAffairesDTO(
-                        row.getAgenceId(), row.getAgenceNom(),
-                        row.getChiffreAffaires() == null ? BigDecimal.ZERO : row.getChiffreAffaires()))
+                .map(ligne -> ligne.chiffreAffaires() != null ? ligne
+                        : new AgenceChiffreAffairesDTO(ligne.agenceId(), ligne.agenceNom(), BigDecimal.ZERO))
                 .toList();
     }
 
@@ -91,13 +90,9 @@ public class RequeteServiceImpl implements IRequeteService {
             throw new IllegalArgumentException("heures doit etre strictement positif");
         }
 
-        LocalDateTime maintenant = LocalDateTime.now();
-        LocalDate debut = maintenant.toLocalDate();
-        // dateFin est un LocalDate : l'echeance est la fin de cette journee.
-        LocalDate fin = maintenant.plusHours(heures).toLocalDate().minusDays(1);
-        if (fin.isBefore(debut)) {
-            return List.of();
-        }
+        // Même règle que ContratSchedulerService : 48 heures = aujourd'hui + 2 jours.
+        LocalDate debut = LocalDate.now();
+        LocalDate fin = LocalDateTime.now().plusHours(heures).toLocalDate();
 
         return contratRepository.findAllEcheancesBetween(debut, fin)
                 .stream().map(contratMapper::toResponse).toList();
@@ -105,10 +100,7 @@ public class RequeteServiceImpl implements IRequeteService {
 
     @Override
     public List<ClientReservationCountDTO> topCinqClientsParReservations() {
-        return clientRepository.trouverClientsLesPlusReserves(PageRequest.of(0, 5)).stream()
-                .map(row -> new ClientReservationCountDTO(
-                        row.getClientId(), row.getNom(), row.getPrenom(), row.getNombreReservations()))
-                .toList();
+        return clientRepository.trouverClientsLesPlusReserves(PageRequest.of(0, 5));
     }
 
     private static void validerPeriode(LocalDate dateDebut, LocalDate dateFin) {

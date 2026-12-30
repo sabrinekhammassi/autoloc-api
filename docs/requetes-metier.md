@@ -6,9 +6,9 @@ Les sept opérations sont regroupées sous `/api/requetes` et documentées dans 
 
 | Besoin | Méthode du dépôt | Endpoint |
 | --- | --- | --- |
-| Contrats par nom et prénom du client (sans tenir compte de la casse) | `findAllByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase` | `GET /api/requetes/contrats/client?nom=Ben%20Ali&prenom=Sami` |
-| Réservations d'un client et d'un véhicule, date de fin dans l'intervalle, tri décroissant | `findAllByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc` | `GET /api/requetes/reservations/client-vehicule?clientId=1&vehiculeId=1&dateDebut=2026-12-01&dateFin=2026-12-31` |
-| Agences avec au moins un contrat strictement supérieur au montant | `findDistinctByVehicules_Reservations_Contrat_MontantTotalGreaterThan` | `GET /api/requetes/agences/contrat-superieur?montant=500` |
+| Contrats par nom et prénom du client (sans tenir compte de la casse) | `findAllByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase` | `GET /api/requetes/contrats/client?nom=Ben%20Ali&prenom=Sami` |
+| Réservations d'un client et d'un véhicule, date de fin dans l'intervalle, tri décroissant | `findAllByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc` | `GET /api/requetes/reservations/client-vehicule?clientId=1&vehiculeId=1&dateDebut=2026-12-01&dateFin=2026-12-31` |
+| Agences avec au moins un contrat strictement supérieur au montant | `findDistinctByVehiculesReservationsContratMontantTotalGreaterThan` | `GET /api/requetes/agences/contrat-superieur?montant=500` |
 
 ## Requêtes JPQL
 
@@ -19,7 +19,9 @@ Les sept opérations sont regroupées sous `/api/requetes` et documentées dans 
 | Contrats arrivant à échéance sous N heures | `GET /api/requetes/contrats/echeance?heures=24` |
 | Top 5 des clients par nombre de réservations | `GET /api/requetes/clients/top-reservations` |
 
-Les dates de réservation du modèle sont des `LocalDate`. Pour l'échéance, `dateFin` désigne le dernier jour de location; le contrat arrive donc à échéance à minuit au début du jour suivant. La fenêtre en heures est calculée à partir de l'heure courante, puis comparée aux dates d'échéance à cette précision journalière.
+Les dates de réservation du modèle sont des `LocalDate`. La requête prend les contrats valides dont `dateFin` est comprise entre aujourd'hui et la date obtenue en ajoutant N heures à maintenant. Avec 48 heures, on va donc jusqu'à aujourd'hui + 2 jours, comme dans `ContratSchedulerService`.
+
+Le chiffre d'affaires et le top 5 utilisent `SELECT new ...DTO(...)` pour remplir directement un DTO.
 
 Pour les véhicules disponibles, une réservation `ANNULEE` ne bloque pas le véhicule. Les autres statuts bloquent une période si les intervalles de dates se touchent ou se chevauchent.
 

@@ -88,7 +88,7 @@ public class ContratServiceImpl implements IContratService {
         }
 
         Reservation reservation = reservations.get(0);
-        if (repository.existsByReservation_IdReservation(reservation.getIdReservation())) {
+        if (repository.existsByReservationIdReservation(reservation.getIdReservation())) {
             throw new IllegalArgumentException("Cette reservation possede deja un contrat");
         }
 
