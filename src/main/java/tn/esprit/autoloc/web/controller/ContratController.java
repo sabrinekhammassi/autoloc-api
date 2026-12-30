@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -25,30 +26,45 @@ public class ContratController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create contrat")
+    @ApiResponse(responseCode = "201", description = "Ressource créée")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
+    @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
     public ContratDTO create(@Valid @RequestBody ContratRequest request) {
         return mapper.toResponse(service.create(mapper.toEntity(request)));
     }
 
     @GetMapping
     @Operation(summary = "List contrat resources")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<ContratDTO> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get contrat by ID")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public ContratDTO findById(@PathVariable Long id) {
         return mapper.toResponse(service.findById(id));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Update contrat")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
+    @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
     public ContratDTO update(@PathVariable Long id, @Valid @RequestBody ContratRequest request) {
         return mapper.toResponse(service.update(id, mapper.toEntity(request)));
     }
 
     @PostMapping("/affecter-reservation")
     @Operation(summary = "Créer un contrat pour une réservation identifiée par ses dates")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public ContratDTO affecterContratAReservation(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignature,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
@@ -59,6 +75,9 @@ public class ContratController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete contrat")
+    @ApiResponse(responseCode = "204", description = "Ressource supprimée")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public void delete(@PathVariable Long id) {
         service.deleteById(id);
     }

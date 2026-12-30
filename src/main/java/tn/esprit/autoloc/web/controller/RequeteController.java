@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -29,12 +30,16 @@ public class RequeteController {
 
     @GetMapping("/contrats/client")
     @Operation(summary = "Contrats d'un client recherché par nom et prénom")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public List<ContratDTO> contratsParClient(@RequestParam String nom, @RequestParam String prenom) {
         return service.contratsParClient(nom, prenom);
     }
 
     @GetMapping("/reservations/client-vehicule")
     @Operation(summary = "Réservations d'un client et d'un véhicule, triées par date de fin décroissante")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public List<ReservationResponseDTO> reservationsParClientVehicule(
             @RequestParam Long clientId,
             @RequestParam Long vehiculeId,
@@ -45,12 +50,16 @@ public class RequeteController {
 
     @GetMapping("/agences/contrat-superieur")
     @Operation(summary = "Agences ayant au moins un contrat supérieur au montant indiqué")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public List<AgenceResponse> agencesAvecContratSuperieurA(@RequestParam BigDecimal montant) {
         return service.agencesAvecContratSuperieurA(montant);
     }
 
     @GetMapping("/vehicules/disponibles")
     @Operation(summary = "Véhicules disponibles pour une ville, une catégorie et une période")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public List<VehiculeDTO> vehiculesDisponibles(
             @RequestParam String ville,
             @RequestParam CategorieVehicule categorie,
@@ -61,18 +70,22 @@ public class RequeteController {
 
     @GetMapping("/agences/chiffre-affaires")
     @Operation(summary = "Chiffre d'affaires total par agence")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<AgenceChiffreAffairesDTO> chiffreAffairesParAgence() {
         return service.chiffreAffairesParAgence();
     }
 
     @GetMapping("/contrats/echeance")
     @Operation(summary = "Contrats arrivant à échéance dans les N prochaines heures")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public List<ContratDTO> contratsEcheanceSousHeures(@RequestParam int heures) {
         return service.contratsEcheanceSousHeures(heures);
     }
 
     @GetMapping("/clients/top-reservations")
     @Operation(summary = "Top 5 des clients par nombre de réservations")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<ClientReservationCountDTO> topCinqClientsParReservations() {
         return service.topCinqClientsParReservations();
     }

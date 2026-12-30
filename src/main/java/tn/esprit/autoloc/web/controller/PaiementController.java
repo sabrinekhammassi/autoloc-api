@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -19,12 +20,16 @@ public class PaiementController {
 
     @GetMapping
     @Operation(summary = "List paiement resources")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<PaiementResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get paiement by ID")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public PaiementResponse findById(@PathVariable Long id) {
         return mapper.toResponse(service.findById(id));
     }

@@ -24,26 +24,33 @@ public class AgenceController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create agence")
-    @ApiResponse(responseCode = "201", description = "Resource created")
-    @ApiResponse(responseCode = "400", description = "Invalid request")
+    @ApiResponse(responseCode = "201", description = "Ressource créée")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     public AgenceResponse create(@Valid @RequestBody AgenceRequest request) {
         return mapper.toResponse(service.create(mapper.toEntity(request)));
     }
 
     @GetMapping
     @Operation(summary = "List agence resources")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<AgenceResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get agence by ID")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public AgenceResponse findById(@PathVariable Long id) {
         return mapper.toResponse(service.findById(id));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Update agence")
+    @ApiResponse(responseCode = "200", description = "Requête réussie")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
     public AgenceResponse update(@PathVariable Long id, @Valid @RequestBody AgenceRequest request) {
         return mapper.toResponse(service.update(id, mapper.toEntity(request)));
     }
@@ -51,6 +58,10 @@ public class AgenceController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete agence")
+    @ApiResponse(responseCode = "204", description = "Ressource supprimée")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Ressource introuvable")
+    @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
     public void delete(@PathVariable Long id) {
         service.deleteById(id);
     }
