@@ -61,11 +61,6 @@ public class GlobalExceptionHandler {
                 "La requête entre en conflit avec une donnée existante ou une relation utilisée", Map.of());
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiErrorResponse> handleUnexpected(Exception exception) {
-        return error(HttpStatus.INTERNAL_SERVER_ERROR, "Une erreur interne est survenue", Map.of());
-    }
-
     private ResponseEntity<ApiErrorResponse> error(HttpStatus status, String message, Map<String, String> fieldErrors) {
         ApiErrorResponse body = new ApiErrorResponse(
                 status.value(), status.getReasonPhrase(), message, Instant.now(), fieldErrors);
