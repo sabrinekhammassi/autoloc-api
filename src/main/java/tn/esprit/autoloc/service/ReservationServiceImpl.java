@@ -22,6 +22,8 @@ import tn.esprit.autoloc.web.mapper.ReservationMapper;
 @RequiredArgsConstructor
 @Transactional
 public class ReservationServiceImpl implements IReservationService {
+    private static final String RESERVATION = "Reservation";
+
     private final IReservationRepository repository;
     private final IClientRepository clientRepository;
     private final IVehiculeRepository vehiculeRepository;
@@ -45,7 +47,7 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional(readOnly = true)
     public Reservation findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
+                .orElseThrow(() -> new ResourceNotFoundException(RESERVATION, id));
     }
 
     @Override
@@ -60,7 +62,7 @@ public class ReservationServiceImpl implements IReservationService {
             throw new IllegalArgumentException("Reservation est obligatoire");
         }
         Reservation existing = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
+                .orElseThrow(() -> new ResourceNotFoundException(RESERVATION, id));
         validate(entity);
         existing.setDateDebut(entity.getDateDebut());
         existing.setDateFin(entity.getDateFin());
@@ -73,7 +75,7 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new ResourceNotFoundException("Reservation", id);
+            throw new ResourceNotFoundException(RESERVATION, id);
         }
         repository.deleteById(id);
     }
@@ -85,7 +87,7 @@ public class ReservationServiceImpl implements IReservationService {
         }
 
         Reservation reservation = repository.findById(idReservation)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", idReservation));
+                .orElseThrow(() -> new ResourceNotFoundException(RESERVATION, idReservation));
         List<Client> clients = clientRepository.findAllByNomIgnoreCaseAndPrenomIgnoreCase(nom.trim(), prenom.trim());
         if (clients.isEmpty()) {
             throw new ResourceNotFoundException("Client introuvable pour " + nom + " " + prenom);

@@ -13,6 +13,8 @@ import tn.esprit.autoloc.repository.IEquipementRepository;
 @RequiredArgsConstructor
 @Transactional
 public class EquipementServiceImpl implements IEquipementService {
+    private static final String EQUIPEMENT = "Equipement";
+
     private final IEquipementRepository repository;
 
     @Override
@@ -31,7 +33,7 @@ public class EquipementServiceImpl implements IEquipementService {
     @Transactional(readOnly = true)
     public Equipement findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+                .orElseThrow(() -> new ResourceNotFoundException(EQUIPEMENT, id));
     }
 
     @Override
@@ -46,7 +48,7 @@ public class EquipementServiceImpl implements IEquipementService {
             throw new IllegalArgumentException("Equipement est obligatoire");
         }
         Equipement existing = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+                .orElseThrow(() -> new ResourceNotFoundException(EQUIPEMENT, id));
         validate(entity);
         existing.setLibelle(entity.getLibelle());
         return repository.save(existing);
@@ -55,7 +57,7 @@ public class EquipementServiceImpl implements IEquipementService {
     @Override
     public void deleteById(Long id) {
         Equipement equipement = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+                .orElseThrow(() -> new ResourceNotFoundException(EQUIPEMENT, id));
         for (Vehicule vehicule : equipement.getVehicules()) {
             vehicule.getEquipements().remove(equipement);
         }

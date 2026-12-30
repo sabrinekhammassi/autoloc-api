@@ -20,6 +20,8 @@ import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 @RequiredArgsConstructor
 @Transactional
 public class VehiculeServiceImpl implements IVehiculeService {
+    private static final String VEHICULE = "Vehicule";
+
     private final IVehiculeRepository repository;
     private final IEquipementRepository equipementRepository;
     private final IMaintenanceRepository maintenanceRepository;
@@ -41,7 +43,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional(readOnly = true)
     public Vehicule findById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
+                .orElseThrow(() -> new ResourceNotFoundException(VEHICULE, id));
     }
 
     @Override
@@ -56,7 +58,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
             throw new IllegalArgumentException("Vehicule est obligatoire");
         }
         Vehicule existing = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
+                .orElseThrow(() -> new ResourceNotFoundException(VEHICULE, id));
         validate(entity);
         existing.setImmatriculation(entity.getImmatriculation());
         existing.setMarque(entity.getMarque());
@@ -71,7 +73,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new ResourceNotFoundException("Vehicule", id);
+            throw new ResourceNotFoundException(VEHICULE, id);
         }
         repository.deleteById(id);
     }
@@ -79,7 +81,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public VehiculeDTO affecterVehiculeAEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = repository.findById(idVehicule)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idVehicule));
+                .orElseThrow(() -> new ResourceNotFoundException(VEHICULE, idVehicule));
         Equipement equipement = equipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement));
 
