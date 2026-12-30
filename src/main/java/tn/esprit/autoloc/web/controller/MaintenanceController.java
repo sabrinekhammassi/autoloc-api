@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.MaintenanceMapper;
 @RestController
 @RequestMapping("/api/maintenances")
 @RequiredArgsConstructor
-@Tag(name = "Maintenances", description = "AutoLoc maintenances API")
+@Tag(name = "Maintenances", description = "Gestion des maintenances")
 public class MaintenanceController {
     private final IMaintenanceService service;
     private final MaintenanceMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create maintenance")
+    @Operation(summary = "Créer une maintenance")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -32,14 +32,14 @@ public class MaintenanceController {
     }
 
     @GetMapping
-    @Operation(summary = "List maintenance resources")
+    @Operation(summary = "Lister les maintenances")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<MaintenanceResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get maintenance by ID")
+    @Operation(summary = "Consulter une maintenance")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -48,7 +48,7 @@ public class MaintenanceController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update maintenance")
+    @Operation(summary = "Modifier une maintenance")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -58,7 +58,7 @@ public class MaintenanceController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete maintenance")
+    @Operation(summary = "Supprimer une maintenance")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.AgenceMapper;
 @RestController
 @RequestMapping("/api/agences")
 @RequiredArgsConstructor
-@Tag(name = "Agences", description = "AutoLoc agences API")
+@Tag(name = "Agences", description = "Gestion des agences")
 public class AgenceController {
     private final IAgenceService service;
     private final AgenceMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create agence")
+    @Operation(summary = "Créer une agence")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     public AgenceResponse create(@Valid @RequestBody AgenceRequest request) {
@@ -31,14 +31,14 @@ public class AgenceController {
     }
 
     @GetMapping
-    @Operation(summary = "List agence resources")
+    @Operation(summary = "Lister les agences")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<AgenceResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get agence by ID")
+    @Operation(summary = "Consulter une agence")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -47,7 +47,7 @@ public class AgenceController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update agence")
+    @Operation(summary = "Modifier une agence")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -57,7 +57,7 @@ public class AgenceController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete agence")
+    @Operation(summary = "Supprimer une agence")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

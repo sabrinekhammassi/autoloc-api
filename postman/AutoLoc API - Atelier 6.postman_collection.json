@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "AutoLoc API - Atelier 6 DTO Validator",
-    "description": "Collection CRUD des neuf ressources, avec exemples de validation et d'erreur centralis?e. Base URL fournie par l'environnement AutoLoc Local (8080).",
+    "description": "Collection CRUD des neuf ressources, avec exemples de validation et d'erreur centralisée. Base URL fournie par l'environnement AutoLoc Local (8080).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -10,7 +10,7 @@
       "description": "Aucun identifiant de relation requis.",
       "item": [
         {
-          "name": "Cr?er une agence",
+          "name": "Créer une agence",
           "request": {
             "method": "POST",
             "header": [
@@ -19,7 +19,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/agences",
             "body": {
               "mode": "raw",
@@ -38,7 +38,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/agences"
           },
           "response": []
@@ -82,7 +82,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/agences/{{agenceId}}"
           },
           "response": []
@@ -91,10 +91,10 @@
     },
     {
       "name": "02 - Clients",
-      "description": "E-mail valide et date d'inscription pass?e ou actuelle.",
+      "description": "E-mail valide et date d'inscription passée ou actuelle.",
       "item": [
         {
-          "name": "Cr?er un client",
+          "name": "Créer un client",
           "request": {
             "method": "POST",
             "header": [
@@ -103,7 +103,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/clients",
             "body": {
               "mode": "raw",
@@ -122,7 +122,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/clients"
           },
           "response": []
@@ -166,7 +166,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/clients/{{clientId}}"
           },
           "response": []
@@ -174,11 +174,11 @@
       ]
     },
     {
-      "name": "03 - V?hicules",
+      "name": "03 - Véhicules",
       "description": "categorie: CITADINE, BERLINE, SUV, UTILITAIRE. statut: DISPONIBLE, LOUE, MAINTENANCE.",
       "item": [
         {
-          "name": "Cr?er un v?hicule",
+          "name": "Créer un véhicule",
           "request": {
             "method": "POST",
             "header": [
@@ -187,7 +187,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
@@ -202,11 +202,11 @@
           "response": []
         },
         {
-          "name": "Lister v?hicules",
+          "name": "Lister véhicules",
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/vehicules"
           },
           "response": []
@@ -250,7 +250,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}"
           },
           "response": []
@@ -258,11 +258,11 @@
       ]
     },
     {
-      "name": "04 - Employ?s",
+      "name": "04 - Employés",
       "description": "role: AGENT ou MANAGER. agenceId doit exister.",
       "item": [
         {
-          "name": "Cr?er un employ?",
+          "name": "Créer un employé",
           "request": {
             "method": "POST",
             "header": [
@@ -271,7 +271,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/employes",
             "body": {
               "mode": "raw",
@@ -286,11 +286,11 @@
           "response": []
         },
         {
-          "name": "Lister employ?s",
+          "name": "Lister employés",
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/employes"
           },
           "response": []
@@ -334,7 +334,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/employes/{{employeId}}"
           },
           "response": []
@@ -342,11 +342,11 @@
       ]
     },
     {
-      "name": "05 - ?quipements",
+      "name": "05 - Équipements",
       "description": "Seul le libelle est requis.",
       "item": [
         {
-          "name": "Cr?er un ?quipement",
+          "name": "Créer un équipement",
           "request": {
             "method": "POST",
             "header": [
@@ -355,7 +355,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/equipements",
             "body": {
               "mode": "raw",
@@ -370,11 +370,11 @@
           "response": []
         },
         {
-          "name": "Lister ?quipements",
+          "name": "Lister Équipements",
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/equipements"
           },
           "response": []
@@ -418,7 +418,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/equipements/{{equipementId}}"
           },
           "response": []
@@ -426,11 +426,11 @@
       ]
     },
     {
-      "name": "06 - R?servations",
-      "description": "statut: EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE. Les dates doivent ?tre chronologiques.",
+      "name": "06 - Réservations",
+      "description": "statut: EN_ATTENTE, CONFIRMEE, ANNULEE, TERMINEE. Les dates doivent être chronologiques.",
       "item": [
         {
-          "name": "Cr?er une r?servation",
+          "name": "Créer une réservation",
           "request": {
             "method": "POST",
             "header": [
@@ -439,7 +439,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/reservations",
             "body": {
               "mode": "raw",
@@ -454,11 +454,11 @@
           "response": []
         },
         {
-          "name": "Lister r?servations",
+          "name": "Lister réservations",
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/reservations"
           },
           "response": []
@@ -502,7 +502,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/reservations/{{reservationId}}"
           },
           "response": []
@@ -514,7 +514,7 @@
       "description": "reservationId doit exister.",
       "item": [
         {
-          "name": "Cr?er un contrat",
+          "name": "Créer un contrat",
           "request": {
             "method": "POST",
             "header": [
@@ -523,7 +523,7 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/contrats",
             "body": {
               "mode": "raw",
@@ -566,7 +566,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/contrats"
           },
           "response": []
@@ -610,7 +610,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/contrats/{{contratId}}"
           },
           "response": []
@@ -626,7 +626,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/paiements"
           },
           "response": []
@@ -669,10 +669,10 @@
     },
     {
       "name": "09 - Maintenances",
-      "description": "dateFin est facultative et ne peut pas pr?c?der dateDebut.",
+      "description": "dateFin est facultative et ne peut pas précéder dateDebut.",
       "item": [
         {
-          "name": "Cr?er une maintenance",
+          "name": "Créer une maintenance",
           "request": {
             "method": "POST",
             "header": [
@@ -681,11 +681,11 @@
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO de requ?te.",
+            "description": "Envoie le DTO de requête.",
             "url": "{{baseUrl}}/api/maintenances",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-25\",\n  \"dateFin\": \"2026-11-26\",\n  \"description\": \"R?vision g?n?rale\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-25\",\n  \"dateFin\": \"2026-11-26\",\n  \"description\": \"Révision générale\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -700,7 +700,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "description": "Retourne une liste de DTO de r?ponse.",
+            "description": "Retourne une liste de DTO de réponse.",
             "url": "{{baseUrl}}/api/maintenances"
           },
           "response": []
@@ -729,7 +729,7 @@
             "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-25\",\n  \"dateFin\": \"2026-11-26\",\n  \"description\": \"R?vision g?n?rale\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
+              "raw": "{\n  \"dateDebut\": \"2026-11-25\",\n  \"dateFin\": \"2026-11-26\",\n  \"description\": \"Révision générale\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -744,7 +744,7 @@
           "request": {
             "method": "DELETE",
             "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
+            "description": "Supprime la ressource sélectionnée.",
             "url": "{{baseUrl}}/api/maintenances/{{maintenanceId}}"
           },
           "response": []
@@ -753,7 +753,7 @@
     },
     {
       "name": "10 - Validation et erreurs",
-      "description": "Exemples ? utiliser pour les captures d'ex?cution.",
+      "description": "Exemples à utiliser pour les captures d'exécution.",
       "item": [
         {
           "name": "Validation - e-mail invalide (400)",
@@ -786,6 +786,70 @@
             "header": [],
             "description": "Attend 404 avec le message de ressource introuvable.",
             "url": "{{baseUrl}}/api/agences/-1"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "11 - Atelier 7 : affectations",
+      "item": [
+        {
+          "name": "Affecter une réservation à un client",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/reservations/{{reservationId}}/client?nom=Trabelsi&prenom=Amine"
+          },
+          "response": []
+        },
+        {
+          "name": "Affecter un équipement à un véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/{{equipementId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Affecter une maintenance à un véhicule",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/vehicules/maintenance?description=Vidange&immatriculation=DEMO-003"
+          },
+          "response": []
+        },
+        {
+          "name": "Affecter un contrat à une réservation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/contrats/affecter-reservation?dateSignature=2026-12-30&dateDebut=2027-03-01&dateFin=2027-03-04"
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une réservation avec son contrat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reservations/avec-contrat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2027-04-01\",\n  \"dateFin\": \"2027-04-04\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehiculeId\": \"{{vehiculeId}}\",\n  \"clientId\": \"{{clientId}}\",\n  \"dateSignature\": \"2026-12-31\",\n  \"montantTotal\": 360,\n  \"valide\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           },
           "response": []
         }

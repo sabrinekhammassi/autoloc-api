@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.ClientMapper;
 @RestController
 @RequestMapping("/api/clients")
 @RequiredArgsConstructor
-@Tag(name = "Clients", description = "AutoLoc clients API")
+@Tag(name = "Clients", description = "Gestion des clients")
 public class ClientController {
     private final IClientService service;
     private final ClientMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create client")
+    @Operation(summary = "Créer un client")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
@@ -32,14 +32,14 @@ public class ClientController {
     }
 
     @GetMapping
-    @Operation(summary = "List client resources")
+    @Operation(summary = "Lister les clients")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<ClientResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get client by ID")
+    @Operation(summary = "Consulter un client")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -48,7 +48,7 @@ public class ClientController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update client")
+    @Operation(summary = "Modifier un client")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -59,7 +59,7 @@ public class ClientController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete client")
+    @Operation(summary = "Supprimer un client")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

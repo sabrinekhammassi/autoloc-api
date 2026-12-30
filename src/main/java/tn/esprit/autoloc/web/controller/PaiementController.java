@@ -13,20 +13,20 @@ import tn.esprit.autoloc.web.mapper.PaiementMapper;
 @RestController
 @RequestMapping("/api/paiements")
 @RequiredArgsConstructor
-@Tag(name = "Paiements", description = "AutoLoc paiements API")
+@Tag(name = "Paiements", description = "Gestion des paiements")
 public class PaiementController {
     private final IPaiementService service;
     private final PaiementMapper mapper;
 
     @GetMapping
-    @Operation(summary = "List paiement resources")
+    @Operation(summary = "Lister les paiements")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<PaiementResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get paiement by ID")
+    @Operation(summary = "Consulter un paiement")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

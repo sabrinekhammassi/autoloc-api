@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.EquipementMapper;
 @RestController
 @RequestMapping("/api/equipements")
 @RequiredArgsConstructor
-@Tag(name = "Equipements", description = "AutoLoc equipements API")
+@Tag(name = "Equipements", description = "Gestion des équipements")
 public class EquipementController {
     private final IEquipementService service;
     private final EquipementMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create equipement")
+    @Operation(summary = "Créer un équipement")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     public EquipementResponse create(@Valid @RequestBody EquipementRequest request) {
@@ -31,14 +31,14 @@ public class EquipementController {
     }
 
     @GetMapping
-    @Operation(summary = "List equipement resources")
+    @Operation(summary = "Lister les équipements")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<EquipementResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get equipement by ID")
+    @Operation(summary = "Consulter un équipement")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -47,7 +47,7 @@ public class EquipementController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update equipement")
+    @Operation(summary = "Modifier un équipement")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -57,7 +57,7 @@ public class EquipementController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete equipement")
+    @Operation(summary = "Supprimer un équipement")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

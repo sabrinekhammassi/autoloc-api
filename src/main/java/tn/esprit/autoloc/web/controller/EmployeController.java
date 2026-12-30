@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.EmployeMapper;
 @RestController
 @RequestMapping("/api/employes")
 @RequiredArgsConstructor
-@Tag(name = "Employes", description = "AutoLoc employes API")
+@Tag(name = "Employes", description = "Gestion des employés")
 public class EmployeController {
     private final IEmployeService service;
     private final EmployeMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create employe")
+    @Operation(summary = "Créer un employé")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -32,14 +32,14 @@ public class EmployeController {
     }
 
     @GetMapping
-    @Operation(summary = "List employe resources")
+    @Operation(summary = "Lister les employés")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<EmployeResponse> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get employe by ID")
+    @Operation(summary = "Consulter un employé")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -48,7 +48,7 @@ public class EmployeController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update employe")
+    @Operation(summary = "Modifier un employé")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -58,7 +58,7 @@ public class EmployeController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete employe")
+    @Operation(summary = "Supprimer un employé")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

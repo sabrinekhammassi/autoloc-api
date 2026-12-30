@@ -1,35 +1,35 @@
-# Collection Postman AutoLoc ? Atelier 6
+# Collection Postman AutoLoc - Atelier 6
 
 ## Import
 
 1. Dans Postman, choisis Import.
 2. Importe le fichier AutoLoc API - Atelier 6.postman_collection.json.
 3. Importe le fichier AutoLoc Local (8080).postman_environment.json.
-4. S?lectionne l'environnement AutoLoc Local (8080) en haut ? droite.
+4. Sélectionne l'environnement AutoLoc Local (8080) en haut à droite.
 
-## D?marrage
+## Démarrage
 
-Avec MySQL d?marr? et la configuration locale fournie, lance depuis la racine du projet :
+Avec MySQL démarré et la configuration locale fournie, lance depuis la racine du projet :
 
     .\mvnw.cmd -DskipTests spring-boot:run
 
-L'API ?coute sur http://localhost:8080. La configuration phpMyAdmin fournie utilise root, un mot de passe vide et 127.0.0.1.
+L'API écoute sur http://localhost:8080. La configuration phpMyAdmin fournie utilise root, un mot de passe vide et 127.0.0.1.
 
-## Parcours conseill?
+## Parcours conseillé
 
-1. Commence par les requ?tes GET pour consulter les IDs pr?sents.
-2. Cr?e un client avant une r?servation.
-3. V?rifie agenceId et vehiculeId avant de cr?er un v?hicule ou un employé.
+1. Commence par les requêtes GET pour consulter les IDs présents.
+2. Crée un client avant une réservation.
+3. Vérifie agenceId et vehiculeId avant de créer un véhicule ou un employé.
 4. Crée une réservation avant son contrat. Les paiements sont créés avec le contrat (« Créer un contrat avec ses paiements ») ; l'API des paiements est en lecture seule.
-5. Si un ID diff?re de 1, remplace la variable correspondante dans l'environnement avec l'ID re?u.
+5. Si un ID diffère de 1, remplace la variable correspondante dans l'environnement avec l'ID reçu.
 
-Les valeurs {{$timestamp}} rendent uniques les e-mails, num?ros de permis et immatriculations lors des cr?ations r?p?t?es.
+Les valeurs {{$timestamp}} rendent uniques les e-mails, numéros de permis et immatriculations lors des créations répétées.
 
-## Captures conseill?es
+## Captures conseillées
 
-- GET /api/agences ou GET /api/vehicules : r?ponse DTO avec 200 OK.
-- Validation - e-mail invalide (400) : erreur d?taill?e dans fieldErrors.
-- Agence inexistante (404) : r?ponse du gestionnaire centralis?.
+- GET /api/agences ou GET /api/vehicules : réponse DTO avec 200 OK.
+- Validation - e-mail invalide (400) : erreur détaillée dans fieldErrors.
+- Agence inexistante (404) : réponse du gestionnaire centralisé.
 
 ## Requêtes métier
 

@@ -1,4 +1,4 @@
-package tn.esprit.autoloc.config;
+package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -11,7 +11,7 @@ public class OpenApiConfig {
     public OpenAPI autoLocOpenAPI() {
         return new OpenAPI().info(new Info()
                 .title("AutoLoc API")
-                .description("REST API for vehicle rental management")
+                .description("API REST de gestion de location de véhicules")
                 .version("1.0.0"));
     }
 }

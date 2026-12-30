@@ -17,14 +17,14 @@ import tn.esprit.autoloc.web.mapper.ReservationMapper;
 @RestController
 @RequestMapping("/api/reservations")
 @RequiredArgsConstructor
-@Tag(name = "Reservations", description = "AutoLoc reservations API")
+@Tag(name = "Reservations", description = "Gestion des réservations")
 public class ReservationController {
     private final IReservationService service;
     private final ReservationMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create reservation")
+    @Operation(summary = "Créer une réservation")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -33,14 +33,14 @@ public class ReservationController {
     }
 
     @GetMapping
-    @Operation(summary = "List reservation resources")
+    @Operation(summary = "Lister les réservations")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<ReservationResponseDTO> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get reservation by ID")
+    @Operation(summary = "Consulter une réservation")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -49,7 +49,7 @@ public class ReservationController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update reservation")
+    @Operation(summary = "Modifier une réservation")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -82,7 +82,7 @@ public class ReservationController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete reservation")
+    @Operation(summary = "Supprimer une réservation")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

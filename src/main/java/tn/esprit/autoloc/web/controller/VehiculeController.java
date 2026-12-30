@@ -16,14 +16,14 @@ import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 @RestController
 @RequestMapping("/api/vehicules")
 @RequiredArgsConstructor
-@Tag(name = "Vehicules", description = "AutoLoc vehicules API")
+@Tag(name = "Vehicules", description = "Gestion des véhicules")
 public class VehiculeController {
     private final IVehiculeService service;
     private final VehiculeMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create vehicule")
+    @Operation(summary = "Créer un véhicule")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -33,14 +33,14 @@ public class VehiculeController {
     }
 
     @GetMapping
-    @Operation(summary = "List vehicule resources")
+    @Operation(summary = "Lister les véhicules")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<VehiculeDTO> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get vehicule by ID")
+    @Operation(summary = "Consulter un véhicule")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -49,7 +49,7 @@ public class VehiculeController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update vehicule")
+    @Operation(summary = "Modifier un véhicule")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -82,7 +82,7 @@ public class VehiculeController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete vehicule")
+    @Operation(summary = "Supprimer un véhicule")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")

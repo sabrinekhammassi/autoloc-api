@@ -18,14 +18,14 @@ import java.time.LocalDate;
 @RestController
 @RequestMapping("/api/contrats")
 @RequiredArgsConstructor
-@Tag(name = "Contrats", description = "AutoLoc contrats API")
+@Tag(name = "Contrats", description = "Gestion des contrats")
 public class ContratController {
     private final IContratService service;
     private final ContratMapper mapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Create contrat")
+    @Operation(summary = "Créer un contrat")
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -35,14 +35,14 @@ public class ContratController {
     }
 
     @GetMapping
-    @Operation(summary = "List contrat resources")
+    @Operation(summary = "Lister les contrats")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     public List<ContratDTO> findAll() {
         return service.findAll().stream().map(mapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get contrat by ID")
+    @Operation(summary = "Consulter un contrat")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -51,7 +51,7 @@ public class ContratController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update contrat")
+    @Operation(summary = "Modifier un contrat")
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
@@ -74,7 +74,7 @@ public class ContratController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Delete contrat")
+    @Operation(summary = "Supprimer un contrat")
     @ApiResponse(responseCode = "204", description = "Ressource supprimée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
