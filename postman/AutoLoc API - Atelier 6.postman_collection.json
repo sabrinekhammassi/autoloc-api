@@ -343,7 +343,7 @@
     },
     {
       "name": "05 - ?quipements",
-      "description": "vehiculeId doit exister.",
+      "description": "Seul le libelle est requis.",
       "item": [
         {
           "name": "Cr?er un ?quipement",
@@ -359,7 +359,7 @@
             "url": "{{baseUrl}}/api/equipements",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"libelle\": \"GPS\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
+              "raw": "{\n  \"libelle\": \"GPS\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -403,7 +403,7 @@
             "url": "{{baseUrl}}/api/equipements/{{equipementId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"libelle\": \"GPS\",\n  \"vehiculeId\": \"{{vehiculeId}}\"\n}",
+              "raw": "{\n  \"libelle\": \"GPS\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

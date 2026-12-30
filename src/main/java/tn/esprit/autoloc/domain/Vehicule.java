@@ -56,6 +56,9 @@ public class Vehicule {
     private List<Maintenance> maintenances = new ArrayList<>();
 
     @JsonIgnore
-    @OneToMany(mappedBy = "vehicule")
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "vehicule_equipement",
+            joinColumns = @JoinColumn(name = "id_vehicule"),
+            inverseJoinColumns = @JoinColumn(name = "id_equipement"))
     private List<Equipement> equipements = new ArrayList<>();
 }

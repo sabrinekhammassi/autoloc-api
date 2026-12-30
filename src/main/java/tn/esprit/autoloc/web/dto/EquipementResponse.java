@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.web.dto;
 
-public record EquipementResponse(Long id, String libelle, Long vehiculeId) {
+import java.util.List;
+
+public record EquipementResponse(Long id, String libelle, List<Long> vehiculeIds) {
 }

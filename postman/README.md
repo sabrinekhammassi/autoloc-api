@@ -19,7 +19,7 @@ L'API ?coute sur http://localhost:8080. La configuration phpMyAdmin fournie util
 
 1. Commence par les requ?tes GET pour consulter les IDs pr?sents.
 2. Cr?e un client avant une r?servation.
-3. V?rifie agenceId et vehiculeId avant de cr?er un v?hicule, un employ? ou un ?quipement.
+3. V?rifie agenceId et vehiculeId avant de cr?er un v?hicule ou un employé.
 4. Cr?e une r?servation avant son contrat, puis un paiement pour ce contrat.
 5. Si un ID diff?re de 1, remplace la variable correspondante dans l'environnement avec l'ID re?u.
 

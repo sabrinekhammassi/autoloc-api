@@ -83,17 +83,10 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Equipement equipement = equipementRepository.findById(idEquipement)
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement));
 
-        Vehicule ancienVehicule = equipement.getVehicule();
-        if (ancienVehicule != null && ancienVehicule.getEquipements() != null) {
-            ancienVehicule.getEquipements().remove(equipement);
-        }
-        equipement.setVehicule(vehicule);
-        if (vehicule.getEquipements() != null && !vehicule.getEquipements().contains(equipement)) {
+        if (!vehicule.getEquipements().contains(equipement)) {
             vehicule.getEquipements().add(equipement);
         }
-
-        equipementRepository.save(equipement);
-        return mapper.toResponse(vehicule);
+        return mapper.toResponse(repository.save(vehicule));
     }
 
     @Override

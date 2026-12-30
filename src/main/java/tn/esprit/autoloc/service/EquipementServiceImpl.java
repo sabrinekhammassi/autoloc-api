@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 
@@ -48,31 +49,25 @@ public class EquipementServiceImpl implements IEquipementService {
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
         validate(entity);
         existing.setLibelle(entity.getLibelle());
-        existing.setVehicule(entity.getVehicule());
         return repository.save(existing);
     }
 
     @Override
     public void deleteById(Long id) {
-        if (!repository.existsById(id)) {
-            throw new ResourceNotFoundException("Equipement", id);
+        Equipement equipement = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement", id));
+        for (Vehicule vehicule : equipement.getVehicules()) {
+            vehicule.getEquipements().remove(equipement);
         }
-        repository.deleteById(id);
+        repository.delete(equipement);
     }
 
     private void validate(Equipement entity) {
         notBlank(entity.getLibelle(), "libelle");
-        required(entity.getVehicule(), "vehicule");
     }
 
     private static void notBlank(String value, String field) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(field + " est obligatoire");
-        }
-    }
-
-    private static void required(Object value, String field) {
-        if (value == null) {
             throw new IllegalArgumentException(field + " est obligatoire");
         }
     }
