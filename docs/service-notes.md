@@ -39,13 +39,20 @@ Les services utilisent des champs `final` et une injection par constructeur gén
 | `java:S1192` | « Vehicule » est répété 4 fois dans `VehiculeServiceImpl`. Si le texte change, il faut le modifier partout et on peut en oublier un. | Ajout de la constante `VEHICULE`. |
 | `java:S1192` | « Equipement » est répété 3 fois dans `EquipementServiceImpl`. Si le texte change, il faut le modifier partout et on peut en oublier un. | Ajout de la constante `EQUIPEMENT`. |
 
+### Expériences dans ContratServiceImpl (30/12/2026)
+
+| Règle | Explication | Correction apportée |
+|---|---|---|
+| `java:S6813` | Avec `@Autowired` directement sur le champ, SonarQube demande une injection par constructeur. La dépendance est cachée et le champ ne peut pas être `final`. | Code d'origine remis, avec `@RequiredArgsConstructor` et un champ `final`. |
+| `java:S112` | Avec `throw new RuntimeException(...)` dans `findById`, SonarQube demande une exception précise. Une exception générique ne dit pas ce qui manque. | Code d'origine remis, avec `ResourceNotFoundException`. |
+
+S112 apparaît avec un `throw` direct, mais pas quand l'exception est créée dans `orElseThrow(...)`.
+
 ### Cas étudiés dans l'atelier (non relevés par cette analyse)
 
 | Règle/anomalie | Explication | Correction apportée |
 |---|---|---|
 | S4684 | Les endpoints de création/mise à jour recevaient directement des entités persistantes. | Ajout de DTO de requête et conversion explicite avec `toEntity()` dans la couche web. |
-| S6813 (cas étudié) | L’injection directe dans un champ masque la dépendance et empêche le champ `final`. | Les neuf services utilisent un champ `final` et `@RequiredArgsConstructor`. |
-| S112 (cas étudié) | Une exception générique ne décrit pas l’absence de la ressource. | Les recherches absentes lèvent `ResourceNotFoundException`. |
 | Garde métier | `save` avec un identifiant préexistant peut faire un merge au lieu d’une création. | Chaque méthode `create` refuse un identifiant non nul. |
 
 L'analyse de `src/main/java` du 30/12/2026 a relevé 13 anomalies. Les 3 anomalies S1192 et les 2 anomalies S1612 sont corrigées. Les anomalies S2629 (logs) et S8688 (fuseau horaire) ne le sont pas.
