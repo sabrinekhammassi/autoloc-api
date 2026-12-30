@@ -44,14 +44,12 @@ public class ReservationServiceImpl implements IReservationService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Reservation findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(RESERVATION, id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Reservation> findAll() {
         return repository.findAll();
     }

@@ -20,7 +20,7 @@ public class ContratSchedulerService {
     private final IContratRepository contratRepository;
 
     @Scheduled(cron = "0 0 7 * * *", zone = "Africa/Lagos")
-    @Transactional(readOnly = true)
+    @Transactional
     public void identifierContratsArrivantAEcheance() {
         LocalDate aujourdHui = LocalDate.now(SCHEDULER_ZONE);
         LocalDate limite = aujourdHui.plusDays(2);

@@ -18,7 +18,7 @@ Les neuf interfaces étendent `JpaRepository<T, Long>`. Ce choix fournit le CRUD
 
 ## Services et opérations CRUD
 
-Chaque entité possède une interface `I…Service` et une implémentation `…ServiceImpl`. Les services exposent `create`, `findAll`, `findById`, `update` et `delete`. `findById` lève `NoSuchElementException` si l'identifiant n'existe pas ; `delete` vérifie aussi l'existence avant suppression. Les opérations d'écriture sont transactionnelles et les lectures sont marquées `readOnly`.
+Chaque entité possède une interface `I…Service` et une implémentation `…ServiceImpl`. Les services exposent `create`, `findAll`, `findById`, `update` et `deleteById`. `findById` lève `ResourceNotFoundException` si l'identifiant n'existe pas  ; `deleteById` vérifie aussi l'existence avant suppression. Les services sont annotés `@Transactional`. `Paiement` est en lecture seule : son service expose seulement `findAll` et `findById`.
 
 Le CRUD REST complet est exposé pour `Vehicule` (`/api/vehicules`) et `Agence` (`/api/agences`) :
 
@@ -42,4 +42,4 @@ Le CRUD REST complet est exposé pour `Vehicule` (`/api/vehicules`) et `Agence` 
 
 ## Vérification
 
-La compilation après correction a réussi avec Java 21 et Maven (`mvn -DskipTests compile`). Les tests automatisés et le démarrage de l'application avec MySQL n'ont pas été exécutés.
+La compilation après correction a réussi avec Java 21 et Maven (`mvn -DskipTests compile`). L'application a ensuite été démarrée avec MySQL et les endpoints ont été testés.

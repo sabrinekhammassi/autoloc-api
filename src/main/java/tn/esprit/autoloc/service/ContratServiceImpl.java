@@ -36,14 +36,12 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Contrat findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Contrat> findAll() {
         return repository.findAll();
     }

@@ -40,14 +40,12 @@ public class VehiculeServiceImpl implements IVehiculeService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Vehicule findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(VEHICULE, id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Vehicule> findAll() {
         return repository.findAll();
     }

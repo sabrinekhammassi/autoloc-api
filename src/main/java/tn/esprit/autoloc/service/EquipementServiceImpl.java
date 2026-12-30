@@ -30,14 +30,12 @@ public class EquipementServiceImpl implements IEquipementService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Equipement findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(EQUIPEMENT, id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Equipement> findAll() {
         return repository.findAll();
     }

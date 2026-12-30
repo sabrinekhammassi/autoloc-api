@@ -16,10 +16,10 @@ Les services utilisent des champs `final` et une injection par constructeur gén
 | AgenceServiceImpl | IAgenceRepository | Constructeur | Dépendance obligatoire typée par interface |
 | ClientServiceImpl | IClientRepository | Constructeur | Dépendance obligatoire typée par interface |
 | EmployeServiceImpl | IEmployeRepository | Constructeur | Dépendance obligatoire typée par interface |
-| VehiculeServiceImpl | IVehiculeRepository | Constructeur | Dépendance obligatoire typée par interface |
+| VehiculeServiceImpl | IVehiculeRepository, IEquipementRepository, IMaintenanceRepository, VehiculeMapper | Constructeur | Dépendance obligatoire typée par interface |
 | EquipementServiceImpl | IEquipementRepository | Constructeur | Dépendance obligatoire typée par interface |
-| ReservationServiceImpl | IReservationRepository | Constructeur | Dépendance obligatoire typée par interface |
-| ContratServiceImpl | IContratRepository | Constructeur | Dépendance obligatoire typée par interface |
+| ReservationServiceImpl | IReservationRepository, IClientRepository, IVehiculeRepository, IContratRepository, ContratMapper, ReservationMapper | Constructeur | Dépendance obligatoire typée par interface |
+| ContratServiceImpl | IContratRepository, IReservationRepository, ContratMapper | Constructeur | Dépendance obligatoire typée par interface |
 | PaiementServiceImpl | IPaiementRepository | Constructeur | Lecture seule ; les paiements sont gérés par le contrat |
 | MaintenanceServiceImpl | IMaintenanceRepository | Constructeur | Dépendance obligatoire typée par interface |
 

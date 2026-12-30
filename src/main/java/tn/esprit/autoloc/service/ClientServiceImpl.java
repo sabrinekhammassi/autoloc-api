@@ -27,14 +27,12 @@ public class ClientServiceImpl implements IClientService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Client findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Client> findAll() {
         return repository.findAll();
     }

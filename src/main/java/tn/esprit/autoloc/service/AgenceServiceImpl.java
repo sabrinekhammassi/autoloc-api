@@ -27,14 +27,12 @@ public class AgenceServiceImpl implements IAgenceService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Agence findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Agence> findAll() {
         return repository.findAll();
     }

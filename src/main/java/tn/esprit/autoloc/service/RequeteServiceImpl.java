@@ -27,7 +27,7 @@ import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class RequeteServiceImpl implements IRequeteService {
     private final IContratRepository contratRepository;
     private final IReservationRepository reservationRepository;

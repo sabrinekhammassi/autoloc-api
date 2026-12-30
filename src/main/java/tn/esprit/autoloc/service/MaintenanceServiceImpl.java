@@ -27,14 +27,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Maintenance findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Maintenance> findAll() {
         return repository.findAll();
     }

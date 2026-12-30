@@ -27,14 +27,12 @@ public class EmployeServiceImpl implements IEmployeService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Employe findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employe", id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Employe> findAll() {
         return repository.findAll();
     }

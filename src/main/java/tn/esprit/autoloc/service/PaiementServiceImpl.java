@@ -10,7 +10,7 @@ import tn.esprit.autoloc.repository.IPaiementRepository;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Transactional
 public class PaiementServiceImpl implements IPaiementService {
     private final IPaiementRepository repository;
 
