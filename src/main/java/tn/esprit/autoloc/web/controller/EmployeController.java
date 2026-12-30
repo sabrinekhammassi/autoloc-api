@@ -27,7 +27,6 @@ public class EmployeController {
     @ApiResponse(responseCode = "201", description = "Ressource créée")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
-    @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
     public EmployeResponse create(@Valid @RequestBody EmployeRequest request) {
         return mapper.toResponse(service.create(mapper.toEntity(request)));
     }
@@ -53,7 +52,6 @@ public class EmployeController {
     @ApiResponse(responseCode = "200", description = "Requête réussie")
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @ApiResponse(responseCode = "404", description = "Ressource introuvable")
-    @ApiResponse(responseCode = "409", description = "Conflit avec une donnée existante")
     public EmployeResponse update(@PathVariable Long id, @Valid @RequestBody EmployeRequest request) {
         return mapper.toResponse(service.update(id, mapper.toEntity(request)));
     }

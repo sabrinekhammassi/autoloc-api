@@ -20,10 +20,10 @@
 | ContratController | PUT `/api/contrats/{id}` | `IContratService.update` | 200 | 400, 404, 409 |
 | ContratController | POST `/api/contrats/affecter-reservation` | `IContratService.affecterContratAReservation` | 200 | 400, 404 |
 | ContratController | DELETE `/api/contrats/{id}` | `IContratService.deleteById` | 204 | 400, 404 |
-| EmployeController | POST `/api/employes` | `IEmployeService.create` | 201 | 400, 404, 409 |
+| EmployeController | POST `/api/employes` | `IEmployeService.create` | 201 | 400, 404 |
 | EmployeController | GET `/api/employes` | `IEmployeService.findAll` | 200 | - |
 | EmployeController | GET `/api/employes/{id}` | `IEmployeService.findById` | 200 | 400, 404 |
-| EmployeController | PUT `/api/employes/{id}` | `IEmployeService.update` | 200 | 400, 404, 409 |
+| EmployeController | PUT `/api/employes/{id}` | `IEmployeService.update` | 200 | 400, 404 |
 | EmployeController | DELETE `/api/employes/{id}` | `IEmployeService.deleteById` | 204 | 400, 404 |
 | EquipementController | POST `/api/equipements` | `IEquipementService.create` | 201 | 400 |
 | EquipementController | GET `/api/equipements` | `IEquipementService.findAll` | 200 | - |
