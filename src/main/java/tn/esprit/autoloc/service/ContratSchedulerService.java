@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,14 +14,12 @@ import tn.esprit.autoloc.repository.IContratRepository;
 @RequiredArgsConstructor
 @Slf4j
 public class ContratSchedulerService {
-    private static final ZoneId SCHEDULER_ZONE = ZoneId.of("Africa/Lagos");
-
     private final IContratRepository contratRepository;
 
-    @Scheduled(cron = "0 0 7 * * *", zone = "Africa/Lagos")
+    @Scheduled(cron = "0 0 7 * * *")
     @Transactional
     public void identifierContratsArrivantAEcheance() {
-        LocalDate aujourdHui = LocalDate.now(SCHEDULER_ZONE);
+        LocalDate aujourdHui = LocalDate.now();
         LocalDate limite = aujourdHui.plusDays(2);
         List<Contrat> contrats = contratRepository
                 .findAllByValideTrueAndReservation_DateFinBetween(aujourdHui, limite);

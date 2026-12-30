@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,24 +18,25 @@ import tn.esprit.autoloc.repository.IVehiculeRepository;
 @RequiredArgsConstructor
 @Slf4j
 public class VehiculeSchedulerService {
-    private static final ZoneId SCHEDULER_ZONE = ZoneId.of("Africa/Lagos");
-
     private final IReservationRepository reservationRepository;
     private final IVehiculeRepository vehiculeRepository;
 
-    @Scheduled(cron = "0 0 1 * * *", zone = "Africa/Lagos")
+    @Scheduled(cron = "0 0 1 * * *")
     @Transactional
     public void terminerLocationsEtLibererVehicules() {
-        LocalDate aujourdHui = LocalDate.now(SCHEDULER_ZONE);
+        LocalDate aujourdHui = LocalDate.now();
         List<Reservation> reservationsTerminees = reservationRepository
                 .findAllByStatutAndDateFinBefore(StatutReservation.CONFIRMEE, aujourdHui);
 
         for (Reservation reservation : reservationsTerminees) {
             reservation.setStatut(StatutReservation.TERMINEE);
             Vehicule vehicule = reservation.getVehicule();
-            vehicule.setStatut(StatutVehicule.DISPONIBLE);
-            log.info("Location {} terminée; véhicule {} remis à DISPONIBLE.",
-                    reservation.getIdReservation(), vehicule.getIdVehicule());
+            // Un véhicule en maintenance ne doit pas redevenir disponible.
+            if (vehicule.getStatut() != StatutVehicule.MAINTENANCE) {
+                vehicule.setStatut(StatutVehicule.DISPONIBLE);
+            }
+            log.info("Location {} terminée ; véhicule {} : {}.",
+                    reservation.getIdReservation(), vehicule.getIdVehicule(), vehicule.getStatut());
         }
 
         reservationRepository.saveAll(reservationsTerminees);
