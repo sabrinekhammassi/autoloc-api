@@ -52,10 +52,6 @@ public class Vehicule {
     private List<Reservation> reservations = new ArrayList<>();
 
     @JsonIgnore
-    @OneToMany(mappedBy = "vehicule")
-    private List<Maintenance> maintenances = new ArrayList<>();
-
-    @JsonIgnore
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "id_vehicule"),

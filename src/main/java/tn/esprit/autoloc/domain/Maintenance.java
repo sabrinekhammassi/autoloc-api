@@ -19,7 +19,7 @@ public class Maintenance {
     @Column(nullable = false, length = 1000)
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.PERSIST)
     @JoinColumn(name = "id_vehicule", nullable = false)
     private Vehicule vehicule;
 }

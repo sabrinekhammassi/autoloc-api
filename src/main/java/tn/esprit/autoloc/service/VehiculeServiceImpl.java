@@ -109,9 +109,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         maintenance.setVehicule(vehicule);
         maintenanceRepository.save(maintenance);
 
-        if (vehicule.getMaintenances() != null) {
-            vehicule.getMaintenances().add(maintenance);
-        }
         vehicule.setStatut(StatutVehicule.MAINTENANCE);
         return mapper.toResponse(repository.save(vehicule));
     }
