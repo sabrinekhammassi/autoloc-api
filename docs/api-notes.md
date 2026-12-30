@@ -73,12 +73,10 @@
 
 ## D. Anomalies SonarQube for IDE
 
-À compléter après l'analyse de web.controller avec SonarQube for IDE (au moins deux anomalies).
-
 | Fichier et règle | Anomalie | Correction |
 |---|---|---|
-| | | |
-| | | |
+| `GlobalExceptionHandler.java`, ligne 34 : `java:S1612` | Une lambda qui appelle seulement `getField()` peut s'écrire plus simplement. | Remplacée par `FieldError::getField`. |
+| `GlobalExceptionHandler.java`, ligne 46 : `java:S1612` | Une lambda qui appelle seulement `getMessage()` peut s'écrire plus simplement. | Remplacée par `ConstraintViolation::getMessage`. |
 
 ## E. Questions de compréhension
 
