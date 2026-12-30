@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.aspect;
 
+import java.util.Arrays;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.After;
@@ -24,7 +25,8 @@ public class ServiceLoggingAspect {
 
     @Before("serviceMethod()")
     public void logBefore(JoinPoint joinPoint) {
-        LOGGER.info("[AOP @Before] Début de {}", methodName(joinPoint));
+        LOGGER.info("[AOP @Before] Début de {} avec les paramètres {}", methodName(joinPoint),
+                Arrays.toString(joinPoint.getArgs()));
     }
 
     @Around("serviceMethod()")
@@ -35,6 +37,10 @@ public class ServiceLoggingAspect {
         } finally {
             long elapsedMillis = (System.nanoTime() - startNanos) / 1_000_000;
             LOGGER.info("[AOP @Around] Durée de {} : {} ms", methodName(joinPoint), elapsedMillis);
+            if (elapsedMillis > 1000) {
+                LOGGER.warn("[AOP @Around] Méthode lente : {} a duré plus de 1000 ms ({} ms)",
+                        methodName(joinPoint), elapsedMillis);
+            }
         }
     }
 
