@@ -13,7 +13,7 @@ Les neuf interfaces étendent `JpaRepository<T, Long>`. Ce choix fournit le CRUD
 | Client | `IClientRepository` | CRUD complet avec résultats en listes. |
 | Reservation | `IReservationRepository` | CRUD complet avec résultats en listes. |
 | Contrat | `IContratRepository` | CRUD complet ; la suppression passe par le contexte JPA pour respecter la cascade et `orphanRemoval` des paiements. |
-| Paiement | `IPaiementRepository` | CRUD et lecture directe disponibles ; la création et le retrait d'un paiement métier doivent rester pilotés par son contrat. |
+| Paiement | `IPaiementRepository` | Lecture directe ; les paiements sont créés avec leur contrat et l'API est en lecture seule (GET uniquement). |
 | Maintenance | `IMaintenanceRepository` | CRUD complet avec résultats en listes. |
 
 ## Services et opérations CRUD

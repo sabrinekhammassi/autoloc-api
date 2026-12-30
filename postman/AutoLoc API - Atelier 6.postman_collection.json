@@ -538,6 +538,30 @@
           "response": []
         },
         {
+          "name": "Créer un contrat avec ses paiements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Les paiements sont enregistrés avec le contrat.",
+            "url": "{{baseUrl}}/api/contrats",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"2026-11-25\",\n  \"montantTotal\": 480,\n  \"valide\": true,\n  \"reservationId\": \"{{reservationId}}\",\n  \"paiements\": [\n    { \"montant\": 150, \"datePaiement\": \"2026-11-25\", \"modePaiement\": \"CARTE\" },\n    { \"montant\": 330, \"datePaiement\": \"2026-11-29\", \"modePaiement\": \"VIREMENT\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Lister contrats",
           "request": {
             "method": "GET",
@@ -595,32 +619,8 @@
     },
     {
       "name": "08 - Paiements",
-      "description": "modePaiement: CARTE, ESPECES, VIREMENT. contratId doit exister.",
+      "description": "Lecture seule : les paiements sont créés avec leur contrat (dossier 07).",
       "item": [
-        {
-          "name": "Cr?er un paiement",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "description": "Envoie le DTO de requ?te.",
-            "url": "{{baseUrl}}/api/paiements",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"montant\": 480,\n  \"datePaiement\": \"2026-11-25\",\n  \"modePaiement\": \"CARTE\",\n  \"contratId\": \"{{contratId}}\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": []
-        },
         {
           "name": "Lister paiements",
           "request": {
@@ -642,36 +642,26 @@
           "response": []
         },
         {
-          "name": "Modifier par ID",
+          "name": "Créer un paiement (refusé, 405)",
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "description": "Envoie le DTO complet.",
-            "url": "{{baseUrl}}/api/paiements/{{paiementId}}",
+            "description": "L'API des paiements est en lecture seule : la réponse attendue est 405.",
+            "url": "{{baseUrl}}/api/paiements",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"montant\": 480,\n  \"datePaiement\": \"2026-11-25\",\n  \"modePaiement\": \"CARTE\",\n  \"contratId\": \"{{contratId}}\"\n}",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             }
-          },
-          "response": []
-        },
-        {
-          "name": "Supprimer par ID",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "description": "Supprime la ressource s?lectionn?e.",
-            "url": "{{baseUrl}}/api/paiements/{{paiementId}}"
           },
           "response": []
         }
