@@ -77,6 +77,9 @@ public class ReservationServiceImpl implements IReservationService {
         if (!repository.existsById(id)) {
             throw new ResourceNotFoundException(RESERVATION, id);
         }
+        if (contratRepository.existsByReservation_IdReservation(id)) {
+            throw new IllegalArgumentException("Impossible de supprimer une reservation qui possede un contrat");
+        }
         repository.deleteById(id);
     }
 
